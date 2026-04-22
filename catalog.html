@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Products</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+.navbar-custom { background: rgb(14,170,66); }
+.img-box { height:200px; display:flex; align-items:center; justify-content:center; background:#f8f9fa; }
+.card-img { max-height:100%; max-width:100%; object-fit:contain; }
+.card-hover:hover { transform: translateY(-5px); transition:0.3s; }
+</style>
+</head>
+
+<body class="bg-light">
+
+<div class="navbar-custom text-white p-3 d-flex justify-content-between">
+    <h4>Shopping Cart</h4>
+    <a href="cart.html" class="btn btn-light btn-sm">Go to Cart</a>
+</div>
+
+<div class="container my-4">
+    <div class="row g-4" id="product-list"></div>
+
+    <div class="text-center mt-4">
+        <button class="btn btn-outline-success btn-sm" onclick="changePage(1)">1</button>
+        <button class="btn btn-outline-success btn-sm" onclick="changePage(2)">2</button>
+    </div>
+</div>
+
+<script>
+const products = [
+    {name:"Mobile phone", price:5000, img:"https://images.pexels.com/photos/19335258/pexels-photo-19335258.jpeg"},
+    {name:"Headset", price:4000, img:"https://newcomme.com/wp-content/uploads/2023/03/blog-13-1.png"},
+    {name:"Laptop", price:50199, img:"https://reviewed-com-res.cloudinary.com/image/fetch/s--eeJkXUsR--/b_white,c_limit,cs_srgb,f_auto,fl_progressive.strip_profile,g_center,q_auto,w_792/https://reviewed-production.s3.amazonaws.com/attachment/4c7bbf8e08014379/HP-Spectre-14t-2020-hero2.jpg"},
+    {name:"Smart phone", price:70000, img:"https://images.unsplash.com/photo-1567581935884-3349723552ca"},
+    {name:"Tablet", price:60000, img:"https://5.imimg.com/data5/SELLER/Default/2023/12/372325508/ZZ/TZ/XX/180833002/tab-m10-25-65cms-10-1-4gb-64gb-storm-grey.png"},
+    {name:"HP Laptop", price:55000, img:"https://cpimg.tistatic.com/11768733/b/4/Dell-14-Premium-Laptop..jpg"}
+];
+
+let currentPage = 1;
+const perPage = 3;
+
+function renderProducts(){
+    let start = (currentPage-1)*perPage;
+    let end = start + perPage;
+
+    let list = document.getElementById("product-list");
+    list.innerHTML = "";
+
+    products.slice(start,end).forEach(p=>{
+        list.innerHTML += `
+        <div class="col-md-4">
+            <div class="bg-white p-3 h-100 card-hover">
+                <div class="img-box">
+                    <img class="card-img" src="${p.img}">
+                </div>
+                <h5>${p.name}</h5>
+                <p class="text-success">₹${p.price}</p>
+                <button class="btn btn-success btn-sm"
+                onclick="addToCart('${p.name}',${p.price},'${p.img}')">
+                Add to cart</button>
+            </div>
+        </div>`;
+    });
+}
+
+function changePage(p){
+    currentPage = p;
+    renderProducts();
+}
+
+function addToCart(name,price,img){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push({name,price,img});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Added to cart");
+}
+
+renderProducts();
+</script>
+
+</body>
+</html>
